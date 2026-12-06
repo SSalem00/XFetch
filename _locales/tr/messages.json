@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — X (Twitter) Video, Resim ve GIF İndirici"
+  },
+  "extDescription": {
+    "message": "X (Twitter) üzerinden video, resim ve GIF indirin. GIF'ler MP4 olarak değil, gerçek hareketli .gif dosyası olarak kaydedilir."
+  },
+  "popupIntro": {
+    "message": "Video, resim veya GIF içeren gönderilere otomatik olarak bir indirme düğmesi eklenir."
+  },
+  "popupHowTitle": {
+    "message": "Nasıl kullanılır"
+  },
+  "popupHowBody": {
+    "message": "Video, resim veya GIF içeren bir gönderiyi açın ve eylem çubuğundaki ↓ düğmesine tıklayın."
+  },
+  "popupReview": {
+    "message": "XFetch'i beğendiniz mi? Bir yorum çok yardımcı olur ★"
+  },
+  "popupOpenSource": {
+    "message": "Kaynak kodu"
+  },
+  "downloadMedia": {
+    "message": "Medyayı indir"
+  },
+  "saveWithXFetch": {
+    "message": "XFetch ile kaydet"
+  },
+  "noMedia": {
+    "message": "İndirilebilir medya bulunamadı."
+  },
+  "convertingGif": {
+    "message": "GIF'e dönüştürülüyor…"
+  },
+  "downloadFailed": {
+    "message": "İndirme başarısız"
+  },
+  "conversionFailed": {
+    "message": "Dönüştürme başarısız"
+  },
+  "reloadPage": {
+    "message": "Uzantıyı yeniden bağlamak için sayfayı yenileyin."
+  },
+  "optTitle": {
+    "message": "XFetch Ayarları"
+  },
+  "optGifSection": {
+    "message": "GIF Dönüştürme"
+  },
+  "optGifConvert": {
+    "message": "Hareketli GIF'leri .gif'e dönüştür"
+  },
+  "optGifConvertSub": {
+    "message": "Kapalı = orijinal MP4'ü indir"
+  },
+  "optQuality": {
+    "message": "Kalite"
+  },
+  "optQualityLow": {
+    "message": "Düşük — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "Orta — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "Yüksek — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "Dosya adı"
+  },
+  "optSave": {
+    "message": "Kaydet"
+  },
+  "optSaved": {
+    "message": "Kaydedildi!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

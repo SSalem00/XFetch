@@ -135,13 +135,13 @@ function createContextMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: "xsave-image",
-      title: "Save with XFetch",
+      title: chrome.i18n.getMessage("saveWithXFetch"),
       contexts: ["image"],
       documentUrlPatterns: ["https://twitter.com/*", "https://x.com/*"],
     });
     chrome.contextMenus.create({
       id: "xsave-video",
-      title: "Save with XFetch",
+      title: chrome.i18n.getMessage("saveWithXFetch"),
       contexts: ["video"],
       documentUrlPatterns: ["https://twitter.com/*", "https://x.com/*"],
     });
@@ -225,4 +225,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     });
     return true;
   }
+});
+
+// --- Download counter ---
+// Counts finished downloads started by XFetch. The popup shows a quiet review link once the
+// count passes a threshold; nothing ever interrupts the user on the page.
+
+chrome.downloads.onChanged.addListener(async (delta) => {
+  if (delta.state?.current !== "complete") return;
+  const [item] = await chrome.downloads.search({ id: delta.id });
+  if (item?.byExtensionId !== chrome.runtime.id) return;
+  const { downloadCount = 0 } = await chrome.storage.local.get("downloadCount");
+  await chrome.storage.local.set({ downloadCount: downloadCount + 1 });
 });

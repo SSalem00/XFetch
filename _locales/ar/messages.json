@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — تنزيل الفيديو والصور وGIF من X (تويتر)"
+  },
+  "extDescription": {
+    "message": "نزّل الفيديوهات والصور وملفات GIF من X (تويتر). تُحفظ ملفات GIF كملفات ‎.gif متحركة حقيقية وليس MP4."
+  },
+  "popupIntro": {
+    "message": "يُضاف زر تنزيل تلقائيًا إلى المنشورات التي تحتوي على فيديو أو صور أو GIF."
+  },
+  "popupHowTitle": {
+    "message": "طريقة الاستخدام"
+  },
+  "popupHowBody": {
+    "message": "افتح أي منشور يحتوي على فيديو أو صورة أو GIF وانقر على زر ↓ في شريط الإجراءات."
+  },
+  "popupReview": {
+    "message": "هل أعجبك XFetch؟ تقييمك يساعد كثيرًا ★"
+  },
+  "popupOpenSource": {
+    "message": "الكود المصدري"
+  },
+  "downloadMedia": {
+    "message": "تنزيل الوسائط"
+  },
+  "saveWithXFetch": {
+    "message": "الحفظ باستخدام XFetch"
+  },
+  "noMedia": {
+    "message": "لم يتم العثور على وسائط قابلة للتنزيل."
+  },
+  "convertingGif": {
+    "message": "جارٍ التحويل إلى GIF…"
+  },
+  "downloadFailed": {
+    "message": "فشل التنزيل"
+  },
+  "conversionFailed": {
+    "message": "فشل التحويل"
+  },
+  "reloadPage": {
+    "message": "أعد تحميل الصفحة لإعادة توصيل الإضافة."
+  },
+  "optTitle": {
+    "message": "إعدادات XFetch"
+  },
+  "optGifSection": {
+    "message": "تحويل GIF"
+  },
+  "optGifConvert": {
+    "message": "تحويل صور GIF المتحركة إلى ‎.gif"
+  },
+  "optGifConvertSub": {
+    "message": "إيقاف = تنزيل ملف MP4 الأصلي"
+  },
+  "optQuality": {
+    "message": "الجودة"
+  },
+  "optQualityLow": {
+    "message": "منخفضة — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "متوسطة — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "عالية — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "اسم الملف"
+  },
+  "optSave": {
+    "message": "حفظ"
+  },
+  "optSaved": {
+    "message": "تم الحفظ!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

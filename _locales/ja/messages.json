@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — X（Twitter）動画・画像・GIF ダウンローダー"
+  },
+  "extDescription": {
+    "message": "X（Twitter）の動画、画像、GIFをダウンロード。GIFはMP4ではなく、本物のアニメーション .gif ファイルとして保存されます。"
+  },
+  "popupIntro": {
+    "message": "動画・画像・GIFを含むポストに、ダウンロードボタンが自動で追加されます。"
+  },
+  "popupHowTitle": {
+    "message": "使い方"
+  },
+  "popupHowBody": {
+    "message": "動画・画像・GIFのあるポストを開き、アクションバーの ↓ ボタンをクリックします。"
+  },
+  "popupReview": {
+    "message": "XFetchを気に入っていただけたら、レビューをお願いします ★"
+  },
+  "popupOpenSource": {
+    "message": "ソースコード"
+  },
+  "downloadMedia": {
+    "message": "メディアをダウンロード"
+  },
+  "saveWithXFetch": {
+    "message": "XFetchで保存"
+  },
+  "noMedia": {
+    "message": "ダウンロードできるメディアが見つかりません。"
+  },
+  "convertingGif": {
+    "message": "GIFに変換中…"
+  },
+  "downloadFailed": {
+    "message": "ダウンロードに失敗しました"
+  },
+  "conversionFailed": {
+    "message": "変換に失敗しました"
+  },
+  "reloadPage": {
+    "message": "ページを再読み込みして拡張機能を再接続してください。"
+  },
+  "optTitle": {
+    "message": "XFetch の設定"
+  },
+  "optGifSection": {
+    "message": "GIF変換"
+  },
+  "optGifConvert": {
+    "message": "アニメーションGIFを .gif に変換"
+  },
+  "optGifConvertSub": {
+    "message": "オフ = 元のMP4をダウンロード"
+  },
+  "optQuality": {
+    "message": "画質"
+  },
+  "optQualityLow": {
+    "message": "低 — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "中 — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "高 — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "ファイル名"
+  },
+  "optSave": {
+    "message": "保存"
+  },
+  "optSaved": {
+    "message": "保存しました"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

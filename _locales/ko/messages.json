@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — X(트위터) 동영상·이미지·GIF 다운로더"
+  },
+  "extDescription": {
+    "message": "X(트위터)의 동영상, 이미지, GIF를 다운로드하세요. GIF는 MP4가 아닌 실제 움직이는 .gif 파일로 저장됩니다."
+  },
+  "popupIntro": {
+    "message": "동영상, 이미지, GIF가 있는 게시물에 다운로드 버튼이 자동으로 추가됩니다."
+  },
+  "popupHowTitle": {
+    "message": "사용 방법"
+  },
+  "popupHowBody": {
+    "message": "동영상, 이미지, GIF가 있는 게시물을 열고 작업 표시줄의 ↓ 버튼을 클릭하세요."
+  },
+  "popupReview": {
+    "message": "XFetch가 마음에 드셨나요? 리뷰가 큰 힘이 됩니다 ★"
+  },
+  "popupOpenSource": {
+    "message": "소스 코드"
+  },
+  "downloadMedia": {
+    "message": "미디어 다운로드"
+  },
+  "saveWithXFetch": {
+    "message": "XFetch로 저장"
+  },
+  "noMedia": {
+    "message": "다운로드할 수 있는 미디어를 찾지 못했습니다."
+  },
+  "convertingGif": {
+    "message": "GIF로 변환 중…"
+  },
+  "downloadFailed": {
+    "message": "다운로드 실패"
+  },
+  "conversionFailed": {
+    "message": "변환 실패"
+  },
+  "reloadPage": {
+    "message": "페이지를 새로고침하여 확장 프로그램을 다시 연결하세요."
+  },
+  "optTitle": {
+    "message": "XFetch 설정"
+  },
+  "optGifSection": {
+    "message": "GIF 변환"
+  },
+  "optGifConvert": {
+    "message": "움직이는 GIF를 .gif로 변환"
+  },
+  "optGifConvertSub": {
+    "message": "끄기 = 원본 MP4 다운로드"
+  },
+  "optQuality": {
+    "message": "화질"
+  },
+  "optQualityLow": {
+    "message": "낮음 — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "보통 — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "높음 — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "파일 이름"
+  },
+  "optSave": {
+    "message": "저장"
+  },
+  "optSaved": {
+    "message": "저장됨!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

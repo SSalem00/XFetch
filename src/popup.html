@@ -77,6 +77,17 @@
       color: #1d9bf050;
       text-decoration: none;
     }
+
+    .review {
+      display: block;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #8b949e;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .review:hover { color: #1d9bf0; }
   </style>
 </head>
 <body>
@@ -85,23 +96,25 @@
       <path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-7 2h14v2H5v-2z"/>
     </svg>
     <h1>XFetch</h1>
-    <span>v1.0</span>
+    <span id="version"></span>
   </div>
 
-  <p>
-    A download button is automatically added to tweets that contain video, images, or GIFs.
-  </p>
+  <p data-i18n="popupIntro">A download button is automatically added to posts that contain video, images, or GIFs.</p>
 
   <div class="tip">
-    <strong>How to use</strong>
-    Navigate to any tweet with a video or GIF — you'll see a
-    <strong>↓</strong> button appear in the action bar. Click it to save.
+    <strong data-i18n="popupHowTitle">How to use</strong>
+    <span data-i18n="popupHowBody">Open any post with a video, image or GIF and click the ↓ button in its action bar.</span>
   </div>
+
+  <a class="review" id="review" hidden target="_blank" rel="noopener noreferrer"
+     href="https://chromewebstore.google.com/detail/mlnfmnjccjcbimjfblnlhidfmooocepi/reviews"
+     data-i18n="popupReview">Enjoying XFetch? A review helps a lot ★</a>
 
   <div class="footer">
-    Open source · <a href="https://github.com/SSalem00/XSave" target="_blank">GitHub</a>
+    <span data-i18n="popupOpenSource">Source code</span> · <a href="https://github.com/SSalem00/Xsave" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

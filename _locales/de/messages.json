@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — Videos, Bilder & GIFs von X (Twitter) herunterladen"
+  },
+  "extDescription": {
+    "message": "Lade Videos, Bilder und GIFs von X (Twitter) herunter. GIFs werden als echte animierte .gif-Dateien gespeichert, nicht als MP4."
+  },
+  "popupIntro": {
+    "message": "Beiträge mit Videos, Bildern oder GIFs erhalten automatisch einen Download-Button."
+  },
+  "popupHowTitle": {
+    "message": "So geht’s"
+  },
+  "popupHowBody": {
+    "message": "Öffne einen Beitrag mit Video, Bild oder GIF und klicke in der Aktionsleiste auf den ↓-Button."
+  },
+  "popupReview": {
+    "message": "Gefällt dir XFetch? Eine Bewertung hilft sehr ★"
+  },
+  "popupOpenSource": {
+    "message": "Quellcode"
+  },
+  "downloadMedia": {
+    "message": "Medien herunterladen"
+  },
+  "saveWithXFetch": {
+    "message": "Mit XFetch speichern"
+  },
+  "noMedia": {
+    "message": "Keine herunterladbaren Medien gefunden."
+  },
+  "convertingGif": {
+    "message": "Wird in GIF umgewandelt…"
+  },
+  "downloadFailed": {
+    "message": "Download fehlgeschlagen"
+  },
+  "conversionFailed": {
+    "message": "Umwandlung fehlgeschlagen"
+  },
+  "reloadPage": {
+    "message": "Lade die Seite neu, um die Erweiterung wieder zu verbinden."
+  },
+  "optTitle": {
+    "message": "XFetch-Einstellungen"
+  },
+  "optGifSection": {
+    "message": "GIF-Umwandlung"
+  },
+  "optGifConvert": {
+    "message": "Animierte GIFs in .gif umwandeln"
+  },
+  "optGifConvertSub": {
+    "message": "Aus = Original-MP4 herunterladen"
+  },
+  "optQuality": {
+    "message": "Qualität"
+  },
+  "optQualityLow": {
+    "message": "Niedrig — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "Mittel — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "Hoch — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "Dateiname"
+  },
+  "optSave": {
+    "message": "Speichern"
+  },
+  "optSaved": {
+    "message": "Gespeichert!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

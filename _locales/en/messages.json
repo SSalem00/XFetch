@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — X (Twitter) Video, Image & GIF Downloader"
+  },
+  "extDescription": {
+    "message": "Download videos, images, and GIFs from X (Twitter). GIFs are saved as real animated .gif files, not MP4s."
+  },
+  "popupIntro": {
+    "message": "A download button is automatically added to posts that contain video, images, or GIFs."
+  },
+  "popupHowTitle": {
+    "message": "How to use"
+  },
+  "popupHowBody": {
+    "message": "Open any post with a video, image or GIF and click the ↓ button in its action bar."
+  },
+  "popupReview": {
+    "message": "Enjoying XFetch? A review helps a lot ★"
+  },
+  "popupOpenSource": {
+    "message": "Source code"
+  },
+  "downloadMedia": {
+    "message": "Download media"
+  },
+  "saveWithXFetch": {
+    "message": "Save with XFetch"
+  },
+  "noMedia": {
+    "message": "Could not find downloadable media."
+  },
+  "convertingGif": {
+    "message": "Converting to GIF…"
+  },
+  "downloadFailed": {
+    "message": "Download failed"
+  },
+  "conversionFailed": {
+    "message": "Conversion failed"
+  },
+  "reloadPage": {
+    "message": "Reload the page to reconnect the extension."
+  },
+  "optTitle": {
+    "message": "XFetch Settings"
+  },
+  "optGifSection": {
+    "message": "GIF Conversion"
+  },
+  "optGifConvert": {
+    "message": "Convert animated GIFs to .gif"
+  },
+  "optGifConvertSub": {
+    "message": "Off = download original MP4 instead"
+  },
+  "optQuality": {
+    "message": "Quality preset"
+  },
+  "optQualityLow": {
+    "message": "Low — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "Medium — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "High — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "Filename"
+  },
+  "optSave": {
+    "message": "Save"
+  },
+  "optSaved": {
+    "message": "Saved!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

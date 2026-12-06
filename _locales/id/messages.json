@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — Pengunduh Video, Gambar & GIF X (Twitter)"
+  },
+  "extDescription": {
+    "message": "Unduh video, gambar, dan GIF dari X (Twitter). GIF disimpan sebagai file .gif animasi asli, bukan MP4."
+  },
+  "popupIntro": {
+    "message": "Tombol unduh otomatis ditambahkan ke postingan yang berisi video, gambar, atau GIF."
+  },
+  "popupHowTitle": {
+    "message": "Cara pakai"
+  },
+  "popupHowBody": {
+    "message": "Buka postingan berisi video, gambar, atau GIF lalu klik tombol ↓ di bilah aksinya."
+  },
+  "popupReview": {
+    "message": "Suka XFetch? Ulasan Anda sangat membantu ★"
+  },
+  "popupOpenSource": {
+    "message": "Kode sumber"
+  },
+  "downloadMedia": {
+    "message": "Unduh media"
+  },
+  "saveWithXFetch": {
+    "message": "Simpan dengan XFetch"
+  },
+  "noMedia": {
+    "message": "Media yang bisa diunduh tidak ditemukan."
+  },
+  "convertingGif": {
+    "message": "Mengonversi ke GIF…"
+  },
+  "downloadFailed": {
+    "message": "Unduhan gagal"
+  },
+  "conversionFailed": {
+    "message": "Konversi gagal"
+  },
+  "reloadPage": {
+    "message": "Muat ulang halaman untuk menghubungkan kembali ekstensi."
+  },
+  "optTitle": {
+    "message": "Pengaturan XFetch"
+  },
+  "optGifSection": {
+    "message": "Konversi GIF"
+  },
+  "optGifConvert": {
+    "message": "Ubah GIF animasi menjadi .gif"
+  },
+  "optGifConvertSub": {
+    "message": "Mati = unduh MP4 asli"
+  },
+  "optQuality": {
+    "message": "Kualitas"
+  },
+  "optQualityLow": {
+    "message": "Rendah — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "Sedang — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "Tinggi — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "Nama file"
+  },
+  "optSave": {
+    "message": "Simpan"
+  },
+  "optSaved": {
+    "message": "Tersimpan!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

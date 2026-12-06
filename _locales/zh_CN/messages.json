@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — X（推特）视频、图片和 GIF 下载器"
+  },
+  "extDescription": {
+    "message": "下载 X（推特）上的视频、图片和 GIF。GIF 会保存为真正的 .gif 动图文件，而不是 MP4。"
+  },
+  "popupIntro": {
+    "message": "包含视频、图片或 GIF 的帖子会自动添加下载按钮。"
+  },
+  "popupHowTitle": {
+    "message": "使用方法"
+  },
+  "popupHowBody": {
+    "message": "打开任意包含视频、图片或 GIF 的帖子，点击操作栏中的 ↓ 按钮。"
+  },
+  "popupReview": {
+    "message": "喜欢 XFetch 吗？留个评价会很有帮助 ★"
+  },
+  "popupOpenSource": {
+    "message": "源代码"
+  },
+  "downloadMedia": {
+    "message": "下载媒体"
+  },
+  "saveWithXFetch": {
+    "message": "用 XFetch 保存"
+  },
+  "noMedia": {
+    "message": "未找到可下载的媒体。"
+  },
+  "convertingGif": {
+    "message": "正在转换为 GIF…"
+  },
+  "downloadFailed": {
+    "message": "下载失败"
+  },
+  "conversionFailed": {
+    "message": "转换失败"
+  },
+  "reloadPage": {
+    "message": "请刷新页面以重新连接扩展程序。"
+  },
+  "optTitle": {
+    "message": "XFetch 设置"
+  },
+  "optGifSection": {
+    "message": "GIF 转换"
+  },
+  "optGifConvert": {
+    "message": "将 GIF 动图转换为 .gif"
+  },
+  "optGifConvertSub": {
+    "message": "关闭 = 下载原始 MP4"
+  },
+  "optQuality": {
+    "message": "画质"
+  },
+  "optQualityLow": {
+    "message": "低 — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "中 — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "高 — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "文件名"
+  },
+  "optSave": {
+    "message": "保存"
+  },
+  "optSaved": {
+    "message": "已保存！"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

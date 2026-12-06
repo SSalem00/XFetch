@@ -36,8 +36,8 @@ function hasMedia(article) {
 function createDownloadButton(tweetId, article) {
   const btn = document.createElement("button");
   btn.className = "twitterdl-btn";
-  btn.title = "Download media";
-  btn.setAttribute("aria-label", "Download media");
+  btn.title = t("downloadMedia", "Download media");
+  btn.setAttribute("aria-label", btn.title);
   btn.innerHTML = BTN_SVG;
 
   btn.addEventListener("click", (e) => {
@@ -143,7 +143,7 @@ async function handleDownload(tweetId, btn, article) {
       items = extractMediaFromDom(article);
     }
     if (items.length === 0) {
-      showToast("❌ Could not find downloadable media.");
+      showToast(`❌ ${t("noMedia", "Could not find downloadable media.")}`);
       return;
     }
 
@@ -160,7 +160,7 @@ async function handleDownload(tweetId, btn, article) {
       });
 
       if (item.type === "animated_gif") {
-        showToast("⏳ Converting to GIF…");
+        showToast(`⏳ ${t("convertingGif", "Converting to GIF…")}`);
         activeGifDownloads.set(tweetId, btn);
         btn.classList.remove("twitterdl-loading");
         try {
@@ -180,7 +180,7 @@ async function handleDownload(tweetId, btn, article) {
     setTimeout(() => btn.classList.remove("twitterdl-done"), 2000);
   } catch (err) {
     console.error("[XFetch]", err);
-    showToast(`❌ ${err?.message ?? "Download failed"}`);
+    showToast(`❌ ${err?.message ?? t("downloadFailed", "Download failed")}`);
   } finally {
     btn.classList.remove("twitterdl-loading");
     btn.classList.remove("twitterdl-progress");
@@ -212,14 +212,14 @@ function triggerDownload(url, filename, ext) {
 
 function convertAndDownloadGif(url, filename, tweetId) {
   return sendMessage({ type: "DOWNLOAD_AS_GIF", url, filename, tweetId }).then((res) => {
-    if (!res?.ok) throw new Error(res?.error ?? "Conversion failed");
+    if (!res?.ok) throw new Error(res?.error ?? t("conversionFailed", "Conversion failed"));
   });
 }
 
 function sendMessage(payload) {
   return new Promise((resolve, reject) => {
     if (!chrome.runtime?.id) {
-      reject(new Error("Reload the page to reconnect the extension."));
+      reject(new Error(t("reloadPage", "Reload the page to reconnect the extension.")));
       return;
     }
     chrome.runtime.sendMessage(payload, (response) => {
@@ -232,6 +232,15 @@ function sendMessage(payload) {
       }
     });
   });
+}
+
+// chrome.i18n is gone once the extension reloads under an open tab, so keep the English fallback.
+function t(key, fallback) {
+  try {
+    return chrome.i18n.getMessage(key) || fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function showToast(message) {

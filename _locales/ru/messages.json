@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — загрузка видео, фото и GIF из X (Twitter)"
+  },
+  "extDescription": {
+    "message": "Скачивайте видео, фото и GIF из X (Twitter). GIF сохраняются как настоящие анимированные файлы .gif, а не MP4."
+  },
+  "popupIntro": {
+    "message": "К постам с видео, фото или GIF автоматически добавляется кнопка загрузки."
+  },
+  "popupHowTitle": {
+    "message": "Как пользоваться"
+  },
+  "popupHowBody": {
+    "message": "Откройте пост с видео, фото или GIF и нажмите кнопку ↓ на панели действий."
+  },
+  "popupReview": {
+    "message": "Нравится XFetch? Отзыв очень поможет ★"
+  },
+  "popupOpenSource": {
+    "message": "Исходный код"
+  },
+  "downloadMedia": {
+    "message": "Скачать медиа"
+  },
+  "saveWithXFetch": {
+    "message": "Сохранить через XFetch"
+  },
+  "noMedia": {
+    "message": "Не найдено медиа для загрузки."
+  },
+  "convertingGif": {
+    "message": "Конвертация в GIF…"
+  },
+  "downloadFailed": {
+    "message": "Ошибка загрузки"
+  },
+  "conversionFailed": {
+    "message": "Ошибка конвертации"
+  },
+  "reloadPage": {
+    "message": "Перезагрузите страницу, чтобы переподключить расширение."
+  },
+  "optTitle": {
+    "message": "Настройки XFetch"
+  },
+  "optGifSection": {
+    "message": "Конвертация GIF"
+  },
+  "optGifConvert": {
+    "message": "Конвертировать анимации в .gif"
+  },
+  "optGifConvertSub": {
+    "message": "Выкл. = скачивать исходный MP4"
+  },
+  "optQuality": {
+    "message": "Качество"
+  },
+  "optQualityLow": {
+    "message": "Низкое — 360p · 10 fps"
+  },
+  "optQualityMedium": {
+    "message": "Среднее — 480p · 15 fps"
+  },
+  "optQualityHigh": {
+    "message": "Высокое — 720p · 24 fps"
+  },
+  "optFilename": {
+    "message": "Имя файла"
+  },
+  "optSave": {
+    "message": "Сохранить"
+  },
+  "optSaved": {
+    "message": "Сохранено!"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

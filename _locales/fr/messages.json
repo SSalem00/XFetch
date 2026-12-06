@@ -1,0 +1,80 @@
+{
+  "extName": {
+    "message": "XFetch — Télécharger vidéos, images et GIF de X (Twitter)"
+  },
+  "extDescription": {
+    "message": "Téléchargez vidéos, images et GIF depuis X (Twitter). Les GIF sont enregistrés en vrais fichiers .gif animés, pas en MP4."
+  },
+  "popupIntro": {
+    "message": "Un bouton de téléchargement est ajouté automatiquement aux publications contenant des vidéos, images ou GIF."
+  },
+  "popupHowTitle": {
+    "message": "Utilisation"
+  },
+  "popupHowBody": {
+    "message": "Ouvrez une publication avec une vidéo, une image ou un GIF et cliquez sur le bouton ↓ de sa barre d’actions."
+  },
+  "popupReview": {
+    "message": "Vous aimez XFetch ? Un avis aide beaucoup ★"
+  },
+  "popupOpenSource": {
+    "message": "Code source"
+  },
+  "downloadMedia": {
+    "message": "Télécharger le média"
+  },
+  "saveWithXFetch": {
+    "message": "Enregistrer avec XFetch"
+  },
+  "noMedia": {
+    "message": "Aucun média téléchargeable trouvé."
+  },
+  "convertingGif": {
+    "message": "Conversion en GIF…"
+  },
+  "downloadFailed": {
+    "message": "Échec du téléchargement"
+  },
+  "conversionFailed": {
+    "message": "Échec de la conversion"
+  },
+  "reloadPage": {
+    "message": "Rechargez la page pour reconnecter l’extension."
+  },
+  "optTitle": {
+    "message": "Paramètres de XFetch"
+  },
+  "optGifSection": {
+    "message": "Conversion GIF"
+  },
+  "optGifConvert": {
+    "message": "Convertir les GIF animés en .gif"
+  },
+  "optGifConvertSub": {
+    "message": "Désactivé = télécharger le MP4 d’origine"
+  },
+  "optQuality": {
+    "message": "Qualité"
+  },
+  "optQualityLow": {
+    "message": "Basse — 360p · 10 ips"
+  },
+  "optQualityMedium": {
+    "message": "Moyenne — 480p · 15 ips"
+  },
+  "optQualityHigh": {
+    "message": "Haute — 720p · 24 ips"
+  },
+  "optFilename": {
+    "message": "Nom de fichier"
+  },
+  "optSave": {
+    "message": "Enregistrer"
+  },
+  "optSaved": {
+    "message": "Enregistré !"
+  },
+  "extShortName": {
+    "message": "XFetch"
+  }
+}

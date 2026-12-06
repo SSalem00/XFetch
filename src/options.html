@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>XFetch Settings</title>
+  <title data-i18n="optTitle">XFetch Settings</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -148,15 +148,15 @@
   </style>
 </head>
 <body>
-  <h1>XFetch Settings</h1>
+  <h1 data-i18n="optTitle">XFetch Settings</h1>
 
   <div class="section">
-    <div class="section-title">GIF Conversion</div>
+    <div class="section-title" data-i18n="optGifSection">GIF Conversion</div>
 
     <div class="row">
       <div>
-        <div class="row-label">Convert animated GIFs to .gif</div>
-        <div class="row-sub">Off = download original MP4 instead</div>
+        <div class="row-label" data-i18n="optGifConvert">Convert animated GIFs to .gif</div>
+        <div class="row-sub" data-i18n="optGifConvertSub">Off = download original MP4 instead</div>
       </div>
       <label class="toggle">
         <input type="checkbox" id="gifEnabled" />
@@ -166,17 +166,17 @@
     </div>
 
     <div class="row quality-row" id="qualityRow">
-      <div class="row-label">Quality preset</div>
+      <div class="row-label" data-i18n="optQuality">Quality preset</div>
       <select id="gifQuality">
-        <option value="low">Low — 360p · 10 fps</option>
-        <option value="medium">Medium — 480p · 15 fps</option>
-        <option value="high">High — 720p · 24 fps</option>
+        <option value="low" data-i18n="optQualityLow">Low — 360p · 10 fps</option>
+        <option value="medium" data-i18n="optQualityMedium">Medium — 480p · 15 fps</option>
+        <option value="high" data-i18n="optQualityHigh">High — 720p · 24 fps</option>
       </select>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-title">Filename</div>
+    <div class="section-title" data-i18n="optFilename">Filename</div>
     <div class="template-wrap">
       <input type="text" id="filenameTemplate" spellcheck="false" />
       <div class="tokens">
@@ -190,10 +190,11 @@
   </div>
 
   <div class="footer">
-    <button id="save">Save</button>
-    <span id="status">Saved!</span>
+    <button id="save" data-i18n="optSave">Save</button>
+    <span id="status" data-i18n="optSaved">Saved!</span>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="options.js"></script>
 </body>
 </html>
