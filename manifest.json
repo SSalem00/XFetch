@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "homepage_url": "https://xfetch.devsvault.xyz/",
@@ -19,6 +19,11 @@
     "css": ["src/styles.css"],
     "run_at": "document_end",
     "all_frames": false
+  }, {
+    "matches": ["https://twitter.com/*", "https://x.com/*"],
+    "js": ["src/page.js"],
+    "run_at": "document_start",
+    "world": "MAIN"
   }],
   "background": {
     "service_worker": "src/background.js"

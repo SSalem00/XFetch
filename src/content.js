@@ -133,12 +133,16 @@ async function handleDownload(tweetId, btn, article) {
   btn.classList.add("twitterdl-loading");
 
   try {
-    const [response, settings] = await Promise.all([
-      fetchMediaInfo(tweetId),
-      getSettings(),
-    ]);
+    const settings = await getSettings();
 
-    let items = response?.items ?? [];
+    let items = await getCapturedMedia(tweetId);
+    if (!items) {
+      const response = await fetchMediaInfo(tweetId).catch((err) => {
+        dlog("syndication failed, using DOM", err);
+        return null;
+      });
+      items = response?.items ?? [];
+    }
     if (items.length === 0 && article) {
       items = extractMediaFromDom(article);
     }
@@ -201,6 +205,18 @@ chrome.runtime.onMessage.addListener((msg) => {
   btn.classList.add("twitterdl-progress");
   btn.innerHTML = `<span class="twitterdl-pct">${pct}%</span>`;
 });
+
+function getCapturedMedia(tweetId) {
+  return new Promise((resolve) => {
+    function onMessage(event) {
+      if (event.source !== window || event.data?.type !== "xfetch-media" || event.data.tweetId !== tweetId) return;
+      window.removeEventListener("message", onMessage);
+      resolve(event.data.items);
+    }
+    window.addEventListener("message", onMessage);
+    window.postMessage({ type: "xfetch-get-media", tweetId }, location.origin);
+  });
+}
 
 function fetchMediaInfo(tweetId) {
   return sendMessage({ type: "FETCH_MEDIA_URL", tweetId });
