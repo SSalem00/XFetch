@@ -32,7 +32,7 @@ Twitter "GIFs" are actually MP4s. Most downloaders hand you that MP4 or send you
 | `storage` | Remember your settings |
 | `offscreen` | Run GIF encoding without blocking the page |
 | `contextMenus` | Right-click "Save with XFetch" |
-| x.com, twitter.com, `cdn.syndication.twimg.com`, `video.twimg.com` | Add buttons and fetch media from X's own servers. No other sites. |
+| x.com, twitter.com, `video.twimg.com` | Add buttons, read the post data the page has already loaded, and download media from X's own servers. No other sites. |
 
 ## Guides
 
@@ -52,7 +52,7 @@ Right-click the extension icon and choose **Options**.
 
 - Does not work on private or protected tweets.
 - Higher quality presets produce larger files and take longer. Medium is a good default.
-- Uses X's public syndication endpoint. Personal use only, please respect X's ToS.
+- Gets media links from the post data x.com already loads in your tab, so it sends no extra requests to X. Personal use only, please respect X's ToS.
 
 ## Stack
 

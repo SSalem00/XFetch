@@ -20,12 +20,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 async function convertToDataUrl(mp4Url, maxWidth, fps, tabId, tweetId) {
   dlog("convert start", { mp4Url, maxWidth, fps });
   const t0 = performance.now();
-  const frames = await decodeFrames(mp4Url, maxWidth, fps, tabId, tweetId);
-  dlog(`decoded ${frames.length} frames in ${(performance.now() - t0).toFixed(0)}ms`);
-
-  const t1 = performance.now();
-  const gifBytes = encodeGif(frames);
-  dlog(`encoded GIF in ${(performance.now() - t1).toFixed(0)}ms`, { bytes: gifBytes.length });
+  const gifBytes = await videoToGif(mp4Url, maxWidth, fps, tabId, tweetId);
+  dlog(`converted in ${(performance.now() - t0).toFixed(0)}ms`, { bytes: gifBytes.length });
 
   const blob = new Blob([gifBytes], { type: "image/gif" });
   return await blobToDataUrl(blob);
@@ -45,7 +41,7 @@ function sendProgress(tabId, tweetId, progress) {
   chrome.runtime.sendMessage({ type: "GIF_PROGRESS", tabId, tweetId, progress }).catch(() => {});
 }
 
-async function decodeFrames(mp4Url, maxWidth, fps, tabId, tweetId) {
+async function videoToGif(mp4Url, maxWidth, fps, tabId, tweetId) {
   const res = await fetch(mp4Url);
   if (!res.ok) throw new Error(`MP4 fetch failed: ${res.status}`);
   const mp4Blob = await res.blob();
@@ -82,14 +78,17 @@ async function decodeFrames(mp4Url, maxWidth, fps, tabId, tweetId) {
     const frameCount = Math.max(1, Math.round(duration * fps));
     const delayMs = Math.round(1000 / fps);
     dlog("frame plan", { w, h, frameCount, fps });
-    const frames = [];
+    const encoder = GIFEncoder();
 
+    // Encode each frame right away so only one frame of RGBA is held at a time.
     for (let i = 0; i < frameCount; i++) {
       const t = (i / frameCount) * duration;
       await seekTo(video, t);
       ctx.drawImage(video, 0, 0, w, h);
       const { data } = ctx.getImageData(0, 0, w, h);
-      frames.push({ rgba: new Uint8Array(data), delayMs, w, h });
+      const palette = quantize(data, 256);
+      const index = applyPalette(data, palette);
+      encoder.writeFrame(index, w, h, { palette, delay: delayMs });
 
       // Send progress every 3 frames to avoid flooding the message channel
       if (tabId && (i % 3 === 0 || i === frameCount - 1)) {
@@ -97,7 +96,8 @@ async function decodeFrames(mp4Url, maxWidth, fps, tabId, tweetId) {
       }
     }
 
-    return frames;
+    encoder.finish();
+    return encoder.bytes();
   } finally {
     URL.revokeObjectURL(objectUrl);
     video.remove();
@@ -120,18 +120,4 @@ function seekTo(video, time) {
     video.addEventListener("error", onError);
     video.currentTime = time;
   });
-}
-
-function encodeGif(frames) {
-  const encoder = GIFEncoder();
-  for (const frame of frames) {
-    const palette = quantize(frame.rgba, 256);
-    const index = applyPalette(frame.rgba, palette);
-    encoder.writeFrame(index, frame.w, frame.h, {
-      palette,
-      delay: frame.delayMs,
-    });
-  }
-  encoder.finish();
-  return encoder.bytes();
 }

@@ -51,19 +51,19 @@ function createDownloadButton(tweetId, article) {
 
 function injectButton(article, tweetId) {
   const actionBar = article.querySelector('[role="group"]');
-  if (!actionBar) return;
+  if (!actionBar) return false;
 
-  if (actionBar.querySelector(".twitterdl-btn")) return;
+  if (actionBar.querySelector(".twitterdl-btn")) return true;
 
   const wrapper = document.createElement("div");
   wrapper.className = "twitterdl-wrapper";
   wrapper.appendChild(createDownloadButton(tweetId, article));
 
   actionBar.appendChild(wrapper);
+  return true;
 }
 
-// Fallback: pull media URLs directly from the rendered DOM when syndication
-// doesn't have the tweet (tombstone, recent tweet not yet indexed, etc.).
+// Fallback when page.js never saw the tweet's GraphQL data.
 function extractMediaFromDom(article) {
   const items = [];
 
@@ -135,14 +135,7 @@ async function handleDownload(tweetId, btn, article) {
   try {
     const settings = await getSettings();
 
-    let items = await getCapturedMedia(tweetId);
-    if (!items) {
-      const response = await fetchMediaInfo(tweetId).catch((err) => {
-        dlog("syndication failed, using DOM", err);
-        return null;
-      });
-      items = response?.items ?? [];
-    }
+    let items = (await getCapturedMedia(tweetId)) ?? [];
     if (items.length === 0 && article) {
       items = extractMediaFromDom(article);
     }
@@ -174,9 +167,9 @@ async function handleDownload(tweetId, btn, article) {
           restoreButton(btn);
         }
       } else if (item.type === "video") {
-        triggerDownload(item.url, filename, "mp4");
+        await triggerDownload(item.url, filename, "mp4");
       } else if (item.type === "photo") {
-        triggerDownload(item.url, filename, item.ext);
+        await triggerDownload(item.url, filename, item.ext);
       }
     }
 
@@ -218,12 +211,8 @@ function getCapturedMedia(tweetId) {
   });
 }
 
-function fetchMediaInfo(tweetId) {
-  return sendMessage({ type: "FETCH_MEDIA_URL", tweetId });
-}
-
 function triggerDownload(url, filename, ext) {
-  chrome.runtime.sendMessage({ type: "DOWNLOAD_FILE", url, filename, ext });
+  return sendMessage({ type: "DOWNLOAD_FILE", url, filename, ext });
 }
 
 function convertAndDownloadGif(url, filename, tweetId) {
@@ -282,8 +271,9 @@ function processTweets() {
     if (!hasMedia(article)) return;
     const tweetId = getTweetId(article);
     if (!tweetId) return;
-    article.setAttribute(PROCESSED_ATTR, "true");
-    injectButton(article, tweetId);
+    if (injectButton(article, tweetId)) {
+      article.setAttribute(PROCESSED_ATTR, "true");
+    }
   });
 }
 

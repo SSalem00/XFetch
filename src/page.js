@@ -4,30 +4,53 @@ const mediaByTweetId = new Map();
 
 function mediaItems(mediaList) {
   const items = [];
+  const seenUrls = new Set();
   for (const media of mediaList) {
-    if (media.type === "video" || media.type === "animated_gif") {
-      const variants = (media.video_info?.variants ?? []).filter(
+    let item;
+    if (Array.isArray(media.video_info?.variants)) {
+      const variants = media.video_info.variants.filter(
         (variant) => variant.content_type === "video/mp4"
       );
       if (variants.length === 0) continue;
       variants.sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0));
-      items.push({ type: media.type, url: variants[0].url });
-    } else if (media.type === "photo") {
+      item = { type: media.type, url: variants[0].url };
+    } else {
       const baseUrl = media.media_url_https;
-      if (!baseUrl) continue;
       const extMatch = baseUrl.match(/\.([a-z0-9]+)$/i);
       const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
-      items.push({ type: "photo", url: `${baseUrl}?name=orig`, ext });
+      item = { type: "photo", url: `${baseUrl}?name=orig`, ext };
     }
+    // The same media can appear in both entities and extended_entities.
+    if (seenUrls.has(item.url)) continue;
+    seenUrls.add(item.url);
+    items.push(item);
   }
   return items;
 }
 
+// Searches anywhere under a tweet instead of a fixed path, so X moving fields around doesn't break it.
+function findMedia(node, found) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node.video_info?.variants) || (node.type === "photo" && node.media_url_https)) {
+    found.push(node);
+    return;
+  }
+  for (const key in node) {
+    // A nested rest_id is a quoted tweet or a user, which gets its own entry.
+    if (node[key]?.rest_id) continue;
+    findMedia(node[key], found);
+  }
+}
+
 function collectMedia(node) {
   if (!node || typeof node !== "object") return;
-  const mediaList = node.legacy?.extended_entities?.media;
-  if (node.rest_id && Array.isArray(mediaList)) {
-    mediaByTweetId.set(node.rest_id, mediaItems(mediaList));
+  if (node.rest_id) {
+    const found = [];
+    findMedia(node, found);
+    const items = mediaItems(found);
+    if (items.length > 0) {
+      mediaByTweetId.set(node.rest_id, items);
+    }
   }
   for (const key in node) {
     collectMedia(node[key]);
@@ -38,7 +61,15 @@ const originalOpen = XMLHttpRequest.prototype.open;
 XMLHttpRequest.prototype.open = function (method, url, ...rest) {
   if (String(url).includes("/graphql/")) {
     this.addEventListener("load", () => {
-      collectMedia(this.responseType === "json" ? this.response : JSON.parse(this.responseText));
+      if (this.responseType === "json") {
+        collectMedia(this.response);
+        return;
+      }
+      try {
+        collectMedia(JSON.parse(this.responseText));
+      } catch {
+        // Not JSON (error page, empty body): nothing to collect.
+      }
     });
   }
   return originalOpen.call(this, method, url, ...rest);

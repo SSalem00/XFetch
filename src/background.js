@@ -1,76 +1,8 @@
 const DEBUG = false;
 const dlog = (...args) => DEBUG && console.log("[XFetch/bg]", ...args);
 
-// Token algorithm copied from twitter's embed.js.
-function syndicationToken(tweetId) {
-  return ((Number(tweetId) / 1e15) * Math.PI)
-    .toString(6 ** 2)
-    .replace(/(0+|\.)/g, "");
-}
-
-// Dedupe in-flight + resolved calls so repeat clicks don't re-hit syndication.
-const mediaInfoCache = new Map();
-
-function fetchMediaInfo(tweetId) {
-  if (mediaInfoCache.has(tweetId)) {
-    return mediaInfoCache.get(tweetId);
-  }
-
-  const promise = (async () => {
-    const token = syndicationToken(tweetId);
-    const url =
-      `https://cdn.syndication.twimg.com/tweet-result` +
-      `?id=${tweetId}&token=${token}&lang=en`;
-    dlog("syndication request", { tweetId, token, url });
-
-    const res = await fetch(url, { headers: { Accept: "application/json" } });
-    dlog("syndication response", { tweetId, status: res.status, ok: res.ok });
-    if (!res.ok) throw new Error(`Syndication fetch failed: ${res.status}`);
-
-    const json = await res.json();
-    dlog("mediaDetails", json?.mediaDetails);
-    return extractAllMedia(json);
-  })();
-
-  mediaInfoCache.set(tweetId, promise);
-  promise.catch(() => mediaInfoCache.delete(tweetId));
-  return promise;
-}
-
-function extractAllMedia(json) {
-  if (!json || typeof json !== "object") {
-    throw new Error("Syndication response not JSON-shaped");
-  }
-  if (json.__typename === "TweetTombstone") {
-    return [];
-  }
-  if (!json.mediaDetails) return [];
-  if (!Array.isArray(json.mediaDetails)) {
-    throw new Error("Unexpected mediaDetails shape in syndication response");
-  }
-
-  const items = [];
-  for (const media of json.mediaDetails) {
-    if (media.type === "video" || media.type === "animated_gif") {
-      const variants =
-        media.video_info?.variants?.filter(
-          (v) => v.content_type === "video/mp4"
-        ) ?? [];
-      if (variants.length === 0) continue;
-      variants.sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0));
-      items.push({ type: media.type, url: variants[0].url });
-    } else if (media.type === "photo") {
-      const baseUrl = media.media_url_https;
-      if (!baseUrl) continue;
-      const extMatch = baseUrl.match(/\.([a-z0-9]+)$/i);
-      const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
-      items.push({ type: "photo", url: `${baseUrl}?name=orig`, ext });
-    }
-  }
-
-  dlog("extracted media", items);
-  return items;
-}
+const MEDIA_HOSTS = ["pbs.twimg.com", "video.twimg.com"];
+const MEDIA_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "gif", "mp4"];
 
 const DEFAULT_SETTINGS = {
   gifEnabled: true,
@@ -88,6 +20,15 @@ function getSettings() {
   return new Promise((resolve) => {
     chrome.storage.sync.get(DEFAULT_SETTINGS, resolve);
   });
+}
+
+function isMediaUrl(url, ext) {
+  const parsed = URL.parse(url);
+  return (
+    parsed?.protocol === "https:" &&
+    MEDIA_HOSTS.includes(parsed.hostname) &&
+    MEDIA_EXTENSIONS.includes(ext)
+  );
 }
 
 const OFFSCREEN_PATH = "src/offscreen.html";
@@ -159,10 +100,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     const base = srcUrl.split("?")[0];
     const extMatch = base.match(/\.([a-z0-9]+)$/i);
     const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
+    if (!isMediaUrl(base, ext)) return;
     chrome.downloads.download({ url: `${base}?name=orig`, filename: `xfetch_${Date.now()}.${ext}` });
   }
 
   if (info.menuItemId === "xsave-video") {
+    if (!isMediaUrl(srcUrl, "mp4")) return;
     const isGif = srcUrl.includes("video.twimg.com/tweet_video/");
     const filename = `xfetch_${Date.now()}`;
     if (isGif) {
@@ -188,18 +131,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return;
   }
 
-  if (message.type === "FETCH_MEDIA_URL") {
-    fetchMediaInfo(message.tweetId)
-      .then((items) => sendResponse({ items: items ?? [] }))
-      .catch((err) => sendResponse({ error: err.message }));
-    return true;
-  }
-
   if (message.type === "DOWNLOAD_FILE") {
+    const ext = message.ext || "mp4";
+    if (!isMediaUrl(message.url, ext)) {
+      sendResponse({ error: "Not an X media link." });
+      return;
+    }
     chrome.downloads
       .download({
         url: message.url,
-        filename: `${message.filename}.${message.ext || "mp4"}`,
+        filename: `${message.filename}.${ext}`,
         saveAs: false,
       })
       .then((id) => sendResponse({ id }))
@@ -208,15 +149,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.type === "DOWNLOAD_AS_GIF") {
+    if (!isMediaUrl(message.url, "mp4")) {
+      sendResponse({ ok: false, error: "Not an X media link." });
+      return;
+    }
     const tabId = sender.tab?.id;
     getSettings().then((settings) => {
       if (!settings.gifEnabled) {
-        chrome.downloads.download({
-          url: message.url,
-          filename: `${message.filename}.mp4`,
-          saveAs: false,
-        });
-        sendResponse({ ok: true });
+        chrome.downloads
+          .download({
+            url: message.url,
+            filename: `${message.filename}.mp4`,
+            saveAs: false,
+          })
+          .then(() => sendResponse({ ok: true }))
+          .catch((err) => sendResponse({ ok: false, error: err.message }));
         return;
       }
       convertToGif(message.url, message.filename, tabId, message.tweetId)
